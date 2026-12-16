@@ -1,0 +1,679 @@
+{
+  "fps": 24,
+  "length_ms": 1000,
+  "approved_frame_01_sha256": "b292b4b48f871805da1f715ab4930fa38dc727aa6b48786cb1cc4f9915f48d6b",
+  "frames": [
+    {
+      "frame": 1,
+      "svg_sha256": "b292b4b48f871805da1f715ab4930fa38dc727aa6b48786cb1cc4f9915f48d6b",
+      "png_sha256": "eb96dcaecd8fcb0b5baa5e66f91d5a59ab5e6fdf395e57b18e22b5f467ae59aa",
+      "bounds": [
+        120,
+        21,
+        802,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 2,
+      "svg_sha256": "e1350179e02f73f3982c7ac1367a711f1138196d4d5bbb095e39b3193eb18dd8",
+      "png_sha256": "def84b7e9a32b157641e8b0a6326425b3c80efe8cef951bad96bc94816396a18",
+      "bounds": [
+        89,
+        22,
+        768,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 3,
+      "svg_sha256": "b3479d74cf7734e17f19a147f611f84e01d4709e6e93775ebf1e9fd24dd134b8",
+      "png_sha256": "660c64a87ed1bd47e0a6f0e4aad1a8cfbf80d5fd4c4e9de4a54386c9f50b3d64",
+      "bounds": [
+        61,
+        22,
+        746,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 4,
+      "svg_sha256": "01db2ac2f40dfd8bbc5d00fee93671116cd44936356d461c7c564ce261eaffd1",
+      "png_sha256": "ede27b6ccb3190fd35a4c2f04e1795c37f5d091fc6623d2ba0b81477ff2732f3",
+      "bounds": [
+        28,
+        22,
+        729,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 5,
+      "svg_sha256": "d6a27b10cf010c2df114ecd2697216b7f5c871a63e0d4d3bbe8f0e047a867d25",
+      "png_sha256": "9762c591dd1d53d503c7e2aacfcaf00e28a43f53422899a08787a8bc5a5c71c0",
+      "bounds": [
+        15,
+        21,
+        708,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 6,
+      "svg_sha256": "e0b7b01be7651198cb5337ef614527bc09b78e489e6694a3e8afc9275a15b611",
+      "png_sha256": "1ec955959999e5b48fa5a2a4ddbf0f741c168d576363221ad0d3bebe8aceb924",
+      "bounds": [
+        46,
+        20,
+        684,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 7,
+      "svg_sha256": "8efa84a4fdbf00ff27799e533f1b90e41bd49ae94758170ceabe10f85efa6032",
+      "png_sha256": "dbef1fbe429ba5ec85224953d45e193bf88bebf49c9d1d75ac1ec860fb3f2ec0",
+      "bounds": [
+        120,
+        19,
+        658,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 8,
+      "svg_sha256": "6914fb88463cda685c4f5aba375899b20785c35a3f616b026208727e355b1bb4",
+      "png_sha256": "0465ccc4fe8819ca521da8cde1dda81efd6069046f34425353565ac297ae5740",
+      "bounds": [
+        202,
+        18,
+        632,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 9,
+      "svg_sha256": "cbae6609aca658638ea9bbc4fa5db3a78e01803389aa8ffcd11e6f2351ca8769",
+      "png_sha256": "dd8062b1e6b7996bb8c9bc8bbfc63a050098b160019f273e1323439bf0fa1a1b",
+      "bounds": [
+        202,
+        17,
+        639,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 10,
+      "svg_sha256": "e088280e22028340dade44e1f6fc5c2500d2e6ac3595124547ff66ba1fbd5104",
+      "png_sha256": "ef78afd1def755fc2533424e206a31d56584840b7f81df186469c37e0a54277a",
+      "bounds": [
+        202,
+        17,
+        665,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 11,
+      "svg_sha256": "c625637cd959117e3125505761b24a49ca4a7a25859eca7d6e8a48ea146b78ad",
+      "png_sha256": "3fabdac73bc317808eeb33c80894fdf842edd05108f07051a4d4cca8ea663fa5",
+      "bounds": [
+        202,
+        18,
+        732,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 12,
+      "svg_sha256": "483ad8ffaa23e11fa2016b081d7742cdffe01649f4a67646c664fa04c4e96e34",
+      "png_sha256": "7d1423f79f6c05fbf46eb649f42b8885779f1b959b063a2eb43145da099f20e0",
+      "bounds": [
+        203,
+        19,
+        747,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 13,
+      "svg_sha256": "33dfc36bff34417324f3e808575665fe70d3daf4bdc004fb7d48bbc33682b17a",
+      "png_sha256": "6c2ca4ef446f75fd32c09d2addbbb3305b404ae572b3d4584254d9c4c9021019",
+      "bounds": [
+        188,
+        21,
+        724,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 14,
+      "svg_sha256": "e9ba0a5622413a6f69d135f6d808f600c1d5197ee4c8e3c7ea533b197cae8283",
+      "png_sha256": "002e79a5effd9e483cb9330fdd09ab3499bed2632b579a5876d1824c6c846de4",
+      "bounds": [
+        158,
+        22,
+        690,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 15,
+      "svg_sha256": "411f399aa12873a059e65a1f767a9cf0096b07bfa8a99864852a34b1eaaf5707",
+      "png_sha256": "a76ec6f105ac645f85b043a92685e84d94804494104df3eee652fffecd633616",
+      "bounds": [
+        133,
+        22,
+        656,
+        1383
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 16,
+      "svg_sha256": "17b7c625e7c04e9d8cc3857c6aa08064b267efd2174b755e5c831026223f5590",
+      "png_sha256": "b9a4061ead502fc90b7ba2138e745bc839db5ec0af496c4e685f109dee935b1b",
+      "bounds": [
+        101,
+        22,
+        631,
+        1379
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 17,
+      "svg_sha256": "9802eb08be8a140865d4307a219ff17ac115a3be1b6a60707d309b1d8175d3e9",
+      "png_sha256": "9b3d1181926be507f7099037b66750aed20f2dec968c029757fea02dd56939a8",
+      "bounds": [
+        86,
+        21,
+        621,
+        1354
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 18,
+      "svg_sha256": "294666ae566f600ab7cdf77ee8838eb55b4f199375e781bd44a3b53b387cefa7",
+      "png_sha256": "1771deeaab5fd99d79fecbc11b036f79bbd6beb8a47718d08d0f68fe82054887",
+      "bounds": [
+        115,
+        20,
+        646,
+        1344
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 19,
+      "svg_sha256": "bde21660852bf2dd86e885e07be495cb52ab26a04b5a3130beeec9d062969197",
+      "png_sha256": "4836134e3fffcf58bc061c189b16b72a7f9ccca88d50789b6bc49e11ead69a79",
+      "bounds": [
+        186,
+        19,
+        672,
+        1344
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 20,
+      "svg_sha256": "4518555d9199c9ce6f6ee034eeda07a2eddfdec805f67f04005b8cf011e46b40",
+      "png_sha256": "4273b221bf2f0eb32066eee786bd4ab43318161bc98e885a30b8d36c86a00165",
+      "bounds": [
+        205,
+        18,
+        698,
+        1344
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 21,
+      "svg_sha256": "74e5f2fb7896e62c9fbda7a580639ec0a705e432676fd184fade8e9853339b78",
+      "png_sha256": "51927d4c22f6380642f1dc3164513c9d44c53397f86b1ef57526be8c835f060c",
+      "bounds": [
+        205,
+        17,
+        720,
+        1344
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 22,
+      "svg_sha256": "d5995d89fa4157c0d7a6562ba52b61a6c391bc4fd537e682a63e742735d40a63",
+      "png_sha256": "9881048efb5503ce3e5b7f35c809371c5e8764c4f14d07a672b9d679069f8409",
+      "bounds": [
+        204,
+        17,
+        746,
+        1344
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 23,
+      "svg_sha256": "e5153fda13f556e3fafe50e4cc619ecf5ba7122d2222b2e9b5c29fe76b9a87f4",
+      "png_sha256": "72d63d576755decfd300ddb393e896bae903f21ddd59adfde34c9b7b6b27cbd4",
+      "bounds": [
+        175,
+        18,
+        812,
+        1344
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    },
+    {
+      "frame": 24,
+      "svg_sha256": "e3abe565a234d59bd129e1979328d0b21d635adcf83e39feb0a7817dd1bcb37f",
+      "png_sha256": "ba6bfabd0d8a5d24b5bea28b7d84ffcd5b1465f4c6d99af0b2318d3614a413cc",
+      "bounds": [
+        143,
+        19,
+        826,
+        1368
+      ],
+      "layers": [
+        "01 Ground shadow",
+        "02 Far leg",
+        "03 Far sandal",
+        "04 Near leg",
+        "05 Near sandal",
+        "06 Checked lungi",
+        "07 Far arm",
+        "08 Far hand",
+        "09 Far sleeve",
+        "10 Head, hair and beard",
+        "11 Shirt and collar",
+        "12 Near arm",
+        "13 Near hand",
+        "14 Near sleeve",
+        "15 Woven gamcha"
+      ]
+    }
+  ]
+}

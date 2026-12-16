@@ -1,0 +1,75 @@
+{
+  "canvas": [
+    1122,
+    1402
+  ],
+  "direction": "right",
+  "fps": 24,
+  "angles": "degrees, clockwise positive",
+  "layers": {
+    "near": {
+      "source_pivots": {
+        "shoulder": [
+          405.0,
+          341.0
+        ],
+        "elbow": [
+          329.0,
+          612.0
+        ],
+        "wrist": [
+          292.0,
+          713.0
+        ],
+        "ankle": [
+          621.0,
+          1302.0
+        ]
+      },
+      "ownership": {
+        "near-sleeve": "torso \u2192 shoulder",
+        "near-arm": "torso \u2192 shoulder \u2192 elbow, with 46 SVG px weighted vector join",
+        "near-hand": "torso \u2192 shoulder \u2192 elbow \u2192 wrist",
+        "near-foot": "fixed original sole, support track owns ankle"
+      }
+    },
+    "far": {
+      "source_pivots": {
+        "shoulder": [
+          550.0,
+          414.0
+        ],
+        "elbow": [
+          638.0,
+          626.0
+        ],
+        "wrist": [
+          690.0,
+          700.0
+        ],
+        "ankle": [
+          190.0,
+          1247.0
+        ]
+      },
+      "ownership": {
+        "far-sleeve": "torso \u2192 shoulder",
+        "far-arm": "torso \u2192 shoulder \u2192 elbow, with 46 SVG px weighted vector join",
+        "far-hand": "torso \u2192 shoulder \u2192 elbow \u2192 wrist",
+        "far-foot": "fixed original sole, support track owns ankle"
+      }
+    }
+  },
+  "contact_lanes": {
+    "near": 1382.242,
+    "far": 1343.33
+  },
+  "head_pivot": [
+    453,
+    228
+  ],
+  "gamcha_pivot": [
+    395,
+    275
+  ]
+}
