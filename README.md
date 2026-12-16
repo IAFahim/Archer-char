@@ -1,10 +1,7 @@
 # Archer-char
 
-Source backup and reviewed layered SVG assets for the Kadamtala character.
+Layered SVG character rig for Kadamtala.
 
-The original 24-frame right-facing cutout is the visual reference. Its approved first SVG stays unchanged. New views are not approved until five independent clean reviews of the same revision. A change resets that view’s review count.
+The R4 right-facing rig was withdrawn. Its expression swaps did not make individual facial features, hair, facial hair, and wardrobe independently editable. No replacement is approved yet.
 
-## Approved assets
-
-- [Right-facing character rig (R4)](approved/right-profile/R4/): editable source, model sheets, and the full reviewed walk package.
-- [Original walk reference](reference/): unchanged source backup.
+The [original walk reference](reference/) is unchanged. The replacement will include a looping walk GIF here after five independent clean reviews of the same revision.
