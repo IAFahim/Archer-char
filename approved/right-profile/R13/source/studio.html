@@ -1,0 +1,324 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadamtala | Rig studio</title>
+<style>
+:root{color-scheme:light;--ink:#15332c;--muted:#547165;--panel:#e8ede3;--gold:#995b21}*{box-sizing:border-box}body{margin:0;background:#f5f3e8;color:var(--ink);font:15px system-ui,sans-serif}header{max-width:1230px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:19px 21px 13px;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-.04em}h2{font-size:16px}small{color:var(--muted);font-size:12px}button,select{font:600 14px system-ui;color:inherit;border:1px solid #bfcec2;background:#f7f7ed;border-radius:6px;padding:7px 11px;cursor:pointer}button:hover,select:hover{background:#e8f1e7}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #a57946}button[aria-pressed=true],#play{background:#1e473e;color:#fbfaf1;border-color:#1e473e}button[disabled],select[disabled]{opacity:.55;cursor:default}nav{display:flex;gap:5px;flex-wrap:wrap}main{max-width:1230px;margin:auto;padding:0 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}.field{background:#d8e9df;height:66vh;min-height:250px;border:1px solid #b7cec4;border-radius:10px;position:relative;overflow:hidden}.field svg{width:100%;height:100%;display:block}output{position:absolute;left:11px;top:10px;background:#f1f3e8d8;font:600 12px system-ui;padding:4px 7px;border-radius:4px;pointer-events:none;font-variant-numeric:tabular-nums}.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}input[type=range]{display:block;width:100%;accent-color:var(--gold);margin:12px 0 0}aside{background:var(--panel);border-radius:9px;border:1px solid #cbd9cd;padding:13px;display:grid;align-content:start;gap:14px}fieldset{padding:0;border:0;margin:0;display:grid;gap:5px}legend{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}label{display:flex;gap:5px;align-items:center;justify-content:space-between;font-size:13px;min-width:0}label select{font-size:13px;min-width:112px;max-width:128px}.exports{display:flex;flex-wrap:wrap;gap:5px}#loading{position:absolute;inset:40% 12px auto;text-align:center;color:var(--muted)}#status{min-height:1em} @media(max-width:800px){header{padding:11px 12px 9px}main{padding:0 12px 12px;grid-template-columns:1fr}.field{height:52vh}aside{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}aside h2,.exports,#status{grid-column:span 2}} @media(max-width:410px){aside{grid-template-columns:minmax(0,1fr)}aside h2,.exports,#status{grid-column:auto}}
+</style>
+<header><div><h1>Kadamtala rig studio</h1><small>RIGHT PROFILE · NATIVE SVG</small></div>
+<nav><button data-view="walk" aria-pressed="true">Walk</button><button data-view="feet" aria-pressed="false">Footwork</button><button data-view="act" aria-pressed="false">Acting</button><button data-view="head" aria-pressed="false">Face close-up</button></nav></header>
+<main>
+<section aria-label="Character viewport">
+ <div class="field" id="surface"><p id="loading">Opening the layered rig…</p><output id="frame-label"></output></div>
+ <input type="range" id="seek" min="0" max="23" value="0" aria-label="Select frame">
+ <div class="controls"><button id="prev" aria-label="Previous frame">←</button><button id="play">Play</button><button id="next" aria-label="Next frame">→</button><select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select><button id="floor" aria-pressed="false">Floor marks</button><small id="hint">24 fps · 1 second · 835 units/stride</small></div>
+</section>
+<aside>
+ <h2>Editable parts</h2>
+ <fieldset><legend>Wardrobe</legend>
+  <label>Shirt and sleeves<select id="shirt"><option value="original">Teal</option><option value="iron">Rust</option></select></label>
+  <label>Lungi and folds<select id="wrap"><option value="original">Indigo check</option><option value="undyed">Olive check</option></select></label>
+  <label>Scarf and tails<select id="gamcha"><option value="original">Ochre check</option><option value="linen">Linen check</option><option value="none">Off</option></select></label>
+  <label>Sandals<select id="shoes"><option value="original">Leather</option><option value="woven">Woven strap</option><option value="bare">Bare foot</option></select></label>
+ </fieldset>
+ <fieldset id="features"><legend>Face and hair</legend><label>Expression preset<select id="expression"><option value="neutral">Neutral</option></select></label></fieldset>
+ <div class="exports"><button id="reset">Reset look</button><button id="save">Download SVG frame</button></div>
+ <small id="status" role="status"></small>
+</aside>
+</main>
+<script>
+const encoded=/*__STAGE__*/,variants=/*__FACE__*/,master=/*__MASTER__*/,presets=/*__PRESETS__*/
+const $=id=>document.getElementById(id),sel=s=>Array.from(document.querySelectorAll(s)),ns='http://www.w3.org/2000/svg'
+const boxes={walk:'-20 -16 910 1418',feet:'0 980 910 444',act:'130 -16 820 1418',head:'343 0 254 310'}
+const labels={walk:'FRAME',feet:'FRAME',act:'POSE',head:'FRAME'}
+const states={shirt:'original',wrap:'original',gamcha:'original',shoes:'original'}
+const acting=['At ease','Listen','Explain','Warning','This way','Braced']
+const faceLabels={'hair-style':'Hair','mouth-lips':'Mouth & lips','moustache':'Moustache','beard':'Beard','brow-near':'Near brow','brow-far':'Far brow','eye-near':'Near eye','eye-far':'Far eye','pupil-near':'Near pupil','pupil-far':'Far pupil','lid-near':'Near lid','lid-far':'Far lid'}
+const optName={'none':'Off','short':'Short','angry':'Angry','open':'Open','blink':'Blink','wide':'Wide','bald':'Bald','frown':'Frown','left':'Look left','right':'Look right','smile':'Smile'}
+let rig,masterNode,activeFrame,liveScene,faceVersion=0,controls=[],view='walk',clock=0,running=false,last=0,marks=false,ticks
+const faceState={},faceNodes={},frames=new Map(),artBank=new Map(),scopes=new Map(),rendered=new WeakMap()
+const poseMode=()=>view==='act',count=()=>poseMode()?6:24,index=()=>Math.floor(clock)%count(),scene=(v,i)=>frames.get(`st-${v==='act'?'act':'walk'}-${i}-frame`)
+function toggle(v){running=v;last=Math.max(last,performance.now());$('play').textContent=v?'Pause':'Play'}
+function clipFrame(v){toggle(false);clock=(v+count())%count();paint()}
+function setView(v){
+ const previous=poseMode()
+ view=v
+ if(poseMode()!==previous){clock=0;toggle(false)}
+ sel('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)))
+ $('floor').disabled=poseMode()||v==='head'
+ $('seek').max=count()-1
+ paint()
+}
+function shown(e){
+ const {slot,preset,scarf,shirt}=e.dataset
+ return !slot||((!scarf||scarf===states.gamcha||scarf==='uncovered'&&states.gamcha!=='original')&&
+     (!shirt||shirt===states.shirt)&&preset.split(' ').includes(slot==='face-active'?'modular':states[slot]))
+}
+function drawingScope(source,address){
+ const key=source.id+'|'+address
+ if(!scopes.has(key))scopes.set(key,{
+  ids:new Set(Array.from(source.querySelectorAll('[id]'),n=>n.id)),
+  prefix:'live-'+address+'-'
+ })
+ return scopes.get(key)
+}
+function syncDrawing(target,source,address,scope,version=0,opening=false){
+ const old=rendered.get(target)
+ if(old&&old.source===source&&old.scope===scope&&old.version===version&&old.look===lookVersion)return
+ rendered.set(target,{source,scope,version,look:lookVersion})
+ const attrs=source.attributes
+ const include=a=>!(opening&&a.name==='display')&&!(scope&&source.id&&artBank.get(source.id)===source&&a.name==='id')
+ for(const a of Array.from(target.attributes)){
+  const original=source.getAttributeNodeNS(a.namespaceURI,a.localName)
+  if(!original||!include(original))target.removeAttributeNS(a.namespaceURI,a.localName)
+ }
+ for(const a of attrs){
+  if(!include(a))continue
+  let value=a.value
+  if(scope&&a.name==='id'&&scope.ids.has(value))value=scope.prefix+value
+  if(scope&&value.includes('url(#'))value=value.replace(/url\(#([^)]*)\)/g,(s,k)=>scope.ids.has(k)?'url(#'+scope.prefix+k+')':s)
+  if(target.getAttributeNS(a.namespaceURI,a.localName)!==value)target.setAttributeNS(a.namespaceURI,a.name,value)
+ }
+ let i=0
+ for(let src of source.children){
+  if(!shown(src))continue
+  const pos=address+'-'+i
+  let partScope=scope,gen=version
+  if(src.localName==='use'){
+   const key=src.getAttribute('href').slice(1)
+   src=artBank.get(key)
+   if(!src)throw Error('Missing vector part '+key)
+   partScope=drawingScope(src,pos)
+   if(key===master)gen=faceVersion
+  }
+  let output=target.children[i]
+  if(!output||output.localName!==src.localName){
+   const node=document.createElementNS(ns,src.localName)
+   if(output)output.replaceWith(node);else target.append(node)
+   output=node
+  }
+  syncDrawing(output,src,pos,partScope,gen)
+  i++
+ }
+ while(target.children.length>i)target.lastElementChild.remove()
+ if(!i&&source.localName==='title'&&target.textContent!==source.textContent)target.textContent=source.textContent
+}
+let lookSignature='',lookVersion=0
+function applyFace(){
+ if(!masterNode)return
+ faceVersion++
+ for(const part of masterNode.querySelectorAll('[data-neck]')){
+  const visible=(part.dataset.neck==='full')===(faceState.beard==='original')
+  if(visible)part.removeAttribute('display')
+  else part.setAttribute('display','none')
+ }
+ for(const [slot,key] of Object.entries(faceState)){
+  const original=faceNodes[slot]
+  if(!original)continue
+  for(const x of original.querySelectorAll(':scope > [data-swap-mark]'))x.remove()
+  const selected=variants[slot]?.[key]
+  for(const x of original.children)x.style.removeProperty('display')
+  if(key==='original')continue
+  for(const x of original.children)x.style.display='none'
+  if(selected){const u=document.createElementNS(ns,'use');u.id='chosen-'+slot;u.dataset.swapMark='1';u.setAttribute('href','#'+selected);original.append(u)}
+ }
+}
+function fieldTicks(i){
+ if(ticks)ticks.remove()
+ if(!marks||poseMode()||view==='head')return
+ ticks=document.createElementNS(ns,'g');ticks.setAttribute('id','tracking-lines')
+ for(const [lane,ink] of [[1382.242,'#935217'],[1343.33,'#135356']]){
+  let d='M-40 '+lane+'H1100'
+  for(let x=621-835*i/24-10*83.5;x<1200;x+=83.5)d+=`M${x.toFixed(2)} ${lane}v8`
+  const line=document.createElementNS(ns,'path')
+  line.setAttribute('d',d);line.setAttribute('fill','none');line.setAttribute('stroke',ink);line.setAttribute('stroke-width','2');line.setAttribute('opacity','.55');ticks.append(line)
+ }
+ rig.insertBefore(ticks,liveScene)
+}
+function paint(){
+ if(!rig)return
+ const i=index(),current=scene(view,i)
+ const signature=Object.values(states).join('|')+'|'+faceVersion
+ if(signature!==lookSignature){lookVersion++;lookSignature=signature}
+ if(!liveScene){liveScene=document.createElementNS(ns,'g');rig.append(liveScene)}
+ syncDrawing(liveScene,current,'stage',null,0,true)
+ activeFrame=current
+ rig.setAttribute('viewBox',boxes[view]);fieldTicks(i)
+ $('frame-label').value=labels[view]+' '+String(i+1).padStart(2,'0')+' / '+count()
+ $('seek').value=i
+ $('hint').textContent=poseMode()?acting[i]:states.shoes==='bare'?'Bare anatomy preview · footwear contact is not shown':'24 fps · 1 second · 835 units/stride'
+}
+function raf(t){
+ const dt=Math.min(250,Math.max(0,t-last));last=Math.max(t,last)
+ if(running&&dt){const prev=index();clock=(clock+dt/1000*(poseMode()?1:24)*+$('speed').value)%count();if(index()!==prev)paint()}
+ requestAnimationFrame(raf)
+}
+function configure(){
+ for(const key of Object.keys(states)){
+  const e=$(key);controls.push(e)
+  e.oninput=()=>{states[key]=e.value;paint()}
+ }
+ Object.entries(faceLabels).forEach(([slot,label])=>{
+  if(!Object.hasOwn(variants,slot))return
+  const row=document.createElement('label'),e=document.createElement('select')
+  row.append(label,e);e.setAttribute('aria-label',label)
+  e.id=slot;e.append(new Option('Original','original'))
+  for(const alt of Object.keys(variants[slot]))e.append(new Option(optName[alt]||alt,alt))
+  $('features').append(row);controls.push(e)
+  faceState[slot]='original'
+  e.oninput=()=>{faceState[slot]=e.value;applyFace();paint();$('expression').value='custom'}
+ })
+ if(!Object.keys(variants).length)$('features').hidden=true
+ else{
+  const expr=$('expression')
+  for(const k of Object.keys(presets))if(k!=='neutral')expr.append(new Option(k.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase()),k))
+  expr.append(new Option('Custom','custom'))
+  expr.oninput=()=>{
+   if(expr.value==='custom')return
+   const preset=presets[expr.value]||{}
+   for(const slot of Object.keys(faceState)){
+    const value=preset[slot]||'original'
+    $(slot).value=value;faceState[slot]=value
+   }
+   applyFace();paint()
+  }
+ }
+ for(const btn of sel('[data-view]'))btn.onclick=()=>setView(btn.dataset.view)
+ $('prev').onclick=()=>clipFrame(index()-1);$('next').onclick=()=>clipFrame(index()+1)
+ $('seek').oninput=e=>clipFrame(+e.target.value)
+ $('play').onclick=()=>toggle(!running)
+ $('floor').onclick=()=>{marks=!marks;$('floor').setAttribute('aria-pressed',String(marks));paint()}
+ $('save').onclick=exportFrame
+ $('reset').onclick=()=>{for(const pick of controls){pick.value='original';pick.oninput()}$('expression').value='neutral';$('status').textContent='Original look restored'}
+ window.onkeydown=e=>{
+  if(e.target.closest('button,select,input')||e.altKey||e.ctrlKey||e.metaKey)return
+  if(e.code==='Space'){e.preventDefault();toggle(!running)}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();clipFrame(index()+(e.key==='ArrowRight'?1:-1))}
+ }
+}
+function exportFrame(){
+ const svg=(tag)=>document.createElementNS(ns,tag),ink='http://www.inkscape.org/namespaces/inkscape'
+ const doc=svg('svg')
+ const attrs=(e,obj)=>Object.entries(obj).forEach(([k,v])=>e.setAttribute(k,v))
+ const layer=(name,title)=>{
+  const g=svg('g')
+  g.id=name;g.setAttributeNS(ink,'inkscape:groupmode','layer');g.setAttributeNS(ink,'inkscape:label',title)
+  return g
+ }
+ const control=(g,slot,options,title)=>{
+  attrs(g,{'data-look-slot':slot,'data-look-options':options})
+  if(title){g.setAttributeNS(ink,'inkscape:groupmode','layer');g.setAttributeNS(ink,'inkscape:label',title)}
+ }
+ const scope=(group,prefix)=>{
+  const ids=new Map(Array.from(group.querySelectorAll('[id]'),x=>[x.id,prefix+x.id]))
+  for(const e of group.querySelectorAll('*')){
+   if(ids.has(e.id))e.id=ids.get(e.id)
+   for(const attr of Array.from(e.attributes)){
+    if(attr.value.includes('url(#')){
+     const value=attr.value.replace(/url\(#([^)]+)\)/g,(s,id)=>ids.has(id)?'url(#'+ids.get(id)+')':s)
+     e.setAttributeNS(attr.namespaceURI,attr.name,value)
+    }
+   }
+  }
+  return group
+ }
+ let beard=faceState.beard||'original',moustache=faceState.moustache||'original'
+ const look={shoes:states.shoes,scarf:states.gamcha,beard:beard==='none'?'off':'on',moustache:moustache==='none'?'off':'on'}
+ attrs(doc,{viewBox:'0 -16 1122 1418',width:'1122',height:'1418','data-rig-look':'kadamtala/v1',
+            'data-shoes':look.shoes,'data-scarf':look.scarf,'data-beard':look.beard,'data-moustache':look.moustache,
+            'data-beard-kind':beard==='none'?'original':beard})
+ const saved=activeFrame.cloneNode(true)
+ for(const side of ['far','near']){
+  const bits=Array.from(saved.children).filter(e=>e.id.endsWith('-'+side+'-calf')||e.id.endsWith('-'+side+'-foot'))
+  const kit=layer('kit-'+side+'-ankle',side[0].toUpperCase()+side.slice(1)+' leg and footwear · show one preset')
+  for(const [shoe,label] of [['original','Leather'],['woven','Woven'],['bare','Barefoot']]){
+   const mode=layer('kit-'+side+'-'+shoe,label+' · calf + foot')
+   control(mode,'shoes',shoe)
+   for(const bit of bits){
+    const e=bit.cloneNode(true)
+    for(const u of e.querySelectorAll('[data-slot=shoes]')){
+     if(!u.dataset.preset.split(' ').includes(shoe))u.remove()
+     else{u.removeAttribute('data-slot');u.removeAttribute('display')}
+    }
+    mode.append(e)
+   }
+   kit.append(scope(mode,'kit-'+side+'-'+shoe+'-'))
+  }
+  saved.insertBefore(kit,bits[0]);bits.forEach(e=>e.remove())
+ }
+ for(const u of saved.querySelectorAll('[data-slot]')){
+  const key=u.dataset.slot,cover=u.dataset.scarf
+  if(u.dataset.shirt&&u.dataset.shirt!==states.shirt){u.remove();continue}
+  if(key==='shirt'&&u.dataset.preset.split(' ').includes(states.shirt)&&cover){
+   const opts=cover==='uncovered'?'linen none':'original'
+   control(u,'scarf',opts,'Scarf state: '+opts.replaceAll(' ',' / '))
+  }else if(key==='gamcha'){
+   control(u,'scarf',u.dataset.preset,'Scarf state: '+u.dataset.preset.replaceAll(' ',' / '))
+  }else if(!u.dataset.preset.split(' ').includes(key==='face-active'?'modular':states[key])){
+   u.remove();continue
+  }
+  for(const attr of ['data-slot','data-preset','data-scarf','data-shirt','display'])u.removeAttribute(attr)
+ }
+ let serial=0
+ function inline(container){
+  for(const u of Array.from(container.querySelectorAll('use'))){
+   const id=u.getAttribute('href')?.slice(1),drawing=artBank.get(id)
+   if(!drawing)throw new Error('Missing shape '+id)
+   const copy=drawing.cloneNode(true);copy.removeAttribute('id')
+   if(id===master){
+    for(const slot of ['beard','moustache']){
+     const g=copy.querySelector('[id="'+master+'-'+slot+'"]')
+     if(g){
+      control(g,slot,'on')
+      if(look[slot]==='off')Array.from(g.children).forEach(child=>child.style.removeProperty('display'))
+     }
+    }
+    copy.querySelectorAll('[data-swap-mark]').forEach(n=>n.removeAttribute('data-swap-mark'))
+    copy.querySelectorAll('[style="display: none;"]').forEach(n=>n.remove())
+   }
+   scope(copy,'ink-'+String(++serial).padStart(3,'0')+'-')
+   for(const k of ['data-look-slot','data-look-options','display'])if(u.hasAttribute(k))copy.setAttribute(k,u.getAttribute(k))
+   for(const k of ['groupmode','label'])if(u.hasAttributeNS(ink,k))copy.setAttributeNS(ink,'inkscape:'+k,u.getAttributeNS(ink,k))
+   inline(copy)
+   u.replaceWith(copy)
+  }
+ }
+ inline(saved);doc.append(...Array.from(saved.childNodes))
+ for(const part of doc.querySelectorAll('[data-look-slot],[data-neck]')){
+  const opts=part.dataset.lookOptions
+  const on=opts?opts.split(' ').includes(look[part.dataset.lookSlot]):
+   (part.dataset.neck==='full')===(look.beard==='on'&&doc.dataset.beardKind==='original')
+  if(on)part.removeAttribute('display');else part.setAttribute('display','none')
+ }
+ const raw=new XMLSerializer().serializeToString(doc)
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([raw],{type:'image/svg+xml'}));link.download='Kadamtala-'+view+'-'+String(index()+1).padStart(2,'0')+'.svg'
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+ $('status').textContent='Downloaded SVG with linked look layers'
+}
+async function init(){
+ if(!('DecompressionStream' in window))throw Error('Open this file in a recent Chrome, Firefox, Edge or Safari.')
+ let bin
+ if(Uint8Array.fromBase64)bin=Uint8Array.fromBase64(encoded)
+ else{
+  const bytes=atob(encoded);bin=new Uint8Array(bytes.length)
+  for(let i=0;i<bytes.length;i++)bin[i]=bytes.charCodeAt(i)
+ }
+ const raw=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ const dom=new DOMParser().parseFromString(raw,'image/svg+xml')
+ if(dom.querySelector('parsererror'))throw Error('Unable to read the SVG rig.')
+ rig=document.adoptNode(dom.documentElement)
+ for(const child of Array.from(rig.children)){
+  if(child.localName==='defs'){
+   for(const shape of child.children)artBank.set(shape.id,shape)
+   child.remove()
+  }else if(/^st-(walk|act)-\d+-frame$/.test(child.id)){
+   frames.set(child.id,child)
+   child.remove()
+  }
+ }
+ $('surface').prepend(rig);$('loading').remove()
+ masterNode=master&&artBank.get(master)
+ if(masterNode)for(const k of Object.keys(variants))faceNodes[k]=masterNode.querySelector('[id="'+master+'-'+k+'"]')
+ configure();paint();requestAnimationFrame(raf)
+}
+init().catch(e=>{$('loading').textContent=e.message;console.error(e)})
+</script></html>

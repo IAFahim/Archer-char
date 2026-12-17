@@ -1,0 +1,188 @@
+{
+  "schema": "kadamtala-face/v1",
+  "viewBox": [
+    0,
+    0,
+    1122,
+    1402
+  ],
+  "source": "source-head.svg",
+  "template": "head-modular.svg",
+  "parentGroup": "head-layer",
+  "pivot": [
+    462,
+    203
+  ],
+  "slots": {
+    "hair-style": {
+      "none": null,
+      "short-curls": "hair-short-curls.svg",
+      "crew": "hair-crew.svg"
+    },
+    "beard": {
+      "none": null,
+      "trimmed": "beard-trimmed.svg",
+      "stubble": "beard-stubble.svg"
+    },
+    "brow-near": {
+      "raised": "brow-near-raised.svg",
+      "angry": "brow-near-angry.svg"
+    },
+    "brow-far": {
+      "raised": "brow-far-raised.svg",
+      "angry": "brow-far-angry.svg"
+    },
+    "pupil-near": {
+      "forward": "pupil-near-forward.svg",
+      "back": "pupil-near-back.svg"
+    },
+    "pupil-far": {
+      "forward": "pupil-far-forward.svg",
+      "back": "pupil-far-back.svg"
+    },
+    "lid-near": {
+      "open": null,
+      "blink": "lid-near-blink.svg",
+      "alert": "lid-near-alert.svg"
+    },
+    "lid-far": {
+      "open": null,
+      "blink": "lid-far-blink.svg",
+      "alert": "lid-far-alert.svg"
+    },
+    "mouth-lips": {
+      "angry": "mouth-angry.svg",
+      "alert": "mouth-alert.svg",
+      "frown": "mouth-frown.svg",
+      "speak": "mouth-speak.svg",
+      "smile": "mouth-smile.svg"
+    },
+    "moustache": {
+      "none": null,
+      "trimmed": "moustache-trimmed.svg"
+    }
+  },
+  "order": [
+    "face-skin",
+    "hair-style",
+    "beard",
+    "brow-near",
+    "brow-far",
+    "eye-near",
+    "eye-far",
+    "pupil-near",
+    "pupil-far",
+    "lid-near",
+    "lid-far",
+    "mouth-lips",
+    "moustache"
+  ],
+  "anchors": {
+    "face-skin": [
+      482,
+      209
+    ],
+    "hair-style": [
+      478,
+      108
+    ],
+    "beard": [
+      494,
+      203
+    ],
+    "brow-near": [
+      505,
+      128
+    ],
+    "brow-far": [
+      549,
+      133
+    ],
+    "eye-near": [
+      505,
+      141
+    ],
+    "eye-far": [
+      549,
+      141
+    ],
+    "pupil-near": [
+      505,
+      141
+    ],
+    "pupil-far": [
+      549,
+      141
+    ],
+    "lid-near": [
+      505,
+      140
+    ],
+    "lid-far": [
+      549,
+      140
+    ],
+    "mouth-lips": [
+      526,
+      199
+    ],
+    "moustache": [
+      526,
+      186
+    ]
+  },
+  "presets": {
+    "neutral": {},
+    "blink": {
+      "lid-near": "blink",
+      "lid-far": "blink"
+    },
+    "angry": {
+      "brow-near": "angry",
+      "brow-far": "angry",
+      "mouth-lips": "angry"
+    },
+    "alert": {
+      "brow-near": "raised",
+      "brow-far": "raised",
+      "lid-near": "alert",
+      "lid-far": "alert",
+      "mouth-lips": "alert"
+    },
+    "smile": {
+      "mouth-lips": "smile"
+    },
+    "speak": {
+      "mouth-lips": "speak"
+    },
+    "trimmed": {
+      "hair-style": "short-curls",
+      "beard": "trimmed",
+      "moustache": "trimmed"
+    },
+    "clean-shaved": {
+      "beard": "none",
+      "moustache": "none"
+    },
+    "bald-clean-shaved": {
+      "hair-style": "none",
+      "beard": "none",
+      "moustache": "none"
+    }
+  },
+  "components": {
+    "face-skin": "components/face-skin.svg",
+    "hair-style": "components/hair-style.svg",
+    "beard": "components/beard.svg",
+    "brow-near": "components/brow-near.svg",
+    "brow-far": "components/brow-far.svg",
+    "eye-near": "components/eye-near.svg",
+    "eye-far": "components/eye-far.svg",
+    "pupil-near": "components/pupil-near.svg",
+    "pupil-far": "components/pupil-far.svg",
+    "lid-near": "components/lid-near.svg",
+    "lid-far": "components/lid-far.svg",
+    "mouth-lips": "components/mouth-lips.svg",
+    "moustache": "components/moustache.svg"
+  }
+}

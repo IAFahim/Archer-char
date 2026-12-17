@@ -1,0 +1,65 @@
+{
+  "shirt": {
+    "selector": [
+      "shirt",
+      "near-sleeve",
+      "far-sleeve"
+    ],
+    "choices": [
+      "original",
+      "iron"
+    ]
+  },
+  "wrap": {
+    "selector": [
+      "wrap"
+    ],
+    "choices": [
+      "original",
+      "undyed"
+    ]
+  },
+  "gamcha": {
+    "selector": [
+      "gamcha",
+      "shirt",
+      "far-sleeve",
+      "near-sleeve",
+      "near-arm"
+    ],
+    "choices": [
+      "original",
+      "linen",
+      "none"
+    ],
+    "underlayer": {
+      "original": "covered",
+      "linen": "finished",
+      "none": "finished"
+    }
+  },
+  "shoes": {
+    "selector": [
+      "near-calf",
+      "near-foot",
+      "far-calf",
+      "far-foot"
+    ],
+    "choices": [
+      "original",
+      "woven",
+      "bare"
+    ],
+    "ankles": {
+      "near": [
+        621.0,
+        1302.0
+      ],
+      "far": [
+        190.0,
+        1247.0
+      ]
+    },
+    "note": "All shoe drawings are local to original ankle. Barefoot mode is for look development; it does not certify barefoot ground contact."
+  }
+}
